@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotionCraft | Professional Video Editor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom CSS for video thumbnails */
+        .video-thumbnail {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .video-thumbnail:hover {
+            transform: scale(1.03);
+        }
+        
+        .video-thumbnail::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.3);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .video-thumbnail:hover::after {
+            opacity: 1;
+        }
+        
+        .play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 3rem;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+        
+        .video-thumbnail:hover .play-icon {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+        
+        /* Custom animation for hero section */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Profile photo styling */
+        .profile-photo {
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .profile-photo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(59, 130, 246, 0.4);
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Client logo hover effect */
+        .client-logo {
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+        
+        .client-logo:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-[#1f2937] text-gray-200 font-sans">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 bg-[#1f2937] z-50 shadow-lg px-6 py-4">
+        <div class="container mx-auto flex items-center justify-between">
+            <div class="text-xl font-bold text-gray-200">
+                <span class="text-blue-400">Motion</span>Craft
+            </div>
+            <div class="flex items-center space-x-8">
+                <a href="#home" class="text-gray-300 hover:text-blue-400 transition" title="Home">Home</a>
+                <a href="#long-videos" class="text-gray-300 hover:text-blue-400 transition" title="Long Videos">Work</a>
+                <a href="#clients" class="text-gray-300 hover:text-blue-400 transition" title="Clients">Clients</a>
+                <a href="#contact" class="text-gray-300 hover:text-blue-400 transition" title="Contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-20 pb-16 md:pt-28 md:pb-24 px-6 bg-gray-800">
+        <div class="container mx-auto flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-12 md:mb-0">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                    Bring Your <span class="text-gray-300">Vision</span> To Life
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-300 mb-8">
+                    Professional video editing services for brands, creators, and businesses. 
+                    Specializing in cinematic storytelling and engaging content.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#contact" class="bg-gray-700 hover:bg-gray-600 text-gray-200 px-8 py-3 rounded-full font-semibold transition">
+                        Get Started
+                    </a>
+                    <a href="#long-videos" class="border border-white hover:border-gray-300 hover:text-gray-300 text-white px-8 py-3 rounded-full font-semibold transition">
+                        View Work
+                    </a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1579389083078-4e7018379f7e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                         alt="Professional Video Editor" 
+                         class="rounded-full w-64 h-64 md:w-80 md:h-80 object-cover border-4 border-gray-400 profile-photo floating">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Long Videos Section -->
+    <section id="long-videos" class="py-16 px-6 bg-gray-800">
+        <div class="container mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Long Form <span class="text-blue-400">Videos</span></h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Cinematic storytelling for documentaries, commercials, brand films, and more.
+                </p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto space-y-12">
+                <!-- Video 1 -->
+                <div class="video-thumbnail rounded-lg overflow-hidden shadow-lg cursor-pointer" 
+                     data-video="https://www.youtube.com/embed/dQw4w9WgXcQ">
+                    <img src="https://images.unsplash.com/photo-1611162616475-46b635cb6868?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" 
+                         alt="Documentary Preview" 
+                         class="w-full h-96 object-cover">
+                    <div class="play-icon">
+                        <i class="fas fa-play"></i>
+                    </div>
+                    <div class="p-4 bg-gray-700">
+                        <h3 class="text-xl font-semibold mb-2">"Horizons" Documentary</h3>
+                        <p class="text-gray-300">45min feature documentary about climate change</p>
+                    </div>
+                </div>
+                
+                <!-- Video 2 -->
+                <div class="video-thumbnail rounded-lg overflow-hidden shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                         alt="Commercial Preview" 
+                         class="w-full h-96 object-cover">
+                    <div class="play-icon">
+                        <i class="fas fa-play"></i>
+                    </div>
+                    <div class="p-4 bg-gray-700">
+                        <h3 class="text-xl font-semibold mb-2">NovaTech Commercial</h3>
+                        <p class="text-gray-300">2min brand commercial for tech company</p>
+                    </div>
+                </div>
+                
+                <!-- Video 3 -->
+                <div class="video-thumbnail rounded-lg overflow-hidden shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                         alt="Corporate Video Preview" 
+                         class="w-full h-96 object-cover">
+                    <div class="play-icon">
+                        <i class="fas fa-play"></i>
+                    </div>
+                    <div class="p-4 bg-gray-700">
+                        <h3 class="text-xl font-semibold mb-2">Corporate Overview</h3>
+                        <p class="text-gray-300">12min corporate video for global enterprise</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="inline-block border border-gray-300 text-gray-300 hover:bg-gray-600 hover:text-white px-6 py-2 rounded-full transition">
+                    View All Long Videos
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vertical Videos Section -->
+    <section id="vertical-videos" class="py-16 px-6 bg-[#1f2937]">
+        <div class="container mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Vertical <span class="text-blue-400">Content</span></h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Engaging short-form content optimized for Instagram, TikTok, and YouTube Shorts.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <!-- First row of 4 videos -->
+                <!-- Video 1 -->
+                <div class="video-thumbnail rounded-lg overflow-hidden shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fad0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" 
+                         alt="TikTok Preview" 
+                         class="w-full h-48 object-cover">
+                    <div class="play-icon">
+                        <i class="fas fa-play"></i>
+                    </div>
+                    <div class="p-3 bg-gray-700">
+                        <h3 class="text-sm font-semibold mb-1">Fitness Challenge</h3>
+                        <p class="text-xs text-gray-300">TikTok | 30sec</p>
+                    </div>
+                </div>
+                
+                <!-- Video 2 -->
+                <div class="video-thumbnail rounded-lg overflow-hidden shadow-lg cursor-pointer" 
+                     data-video="https://www.youtube.com/embed/dQw4w9WgXcQ">
+                    <img src="https://images.unsplash.com/photo-1614680376573-df3480f0c6ff?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" 
+                         alt="Reels Preview" 
+                         class="w-full h-48 object-cover">
+                    <div class="play-icon">
+                        <i class="fas fa-play"></i>
+                    </div>
+                    <div class="p-3 bg-gray-700">
+                        <h3 class="text-sm font-semibold mb-1">Product Launch</h3>
+                        <p class="text-xs text-gray-300">Instagram | 45sec</p>
+                    </div>
+                </div>
+                
+                <!-- Video 3 -->
+                <div class="video-thumbnail rounded-lg overflow-hidden shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1633356122544-f13432448a00?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                         alt="Shorts Preview" 
+                         class="w-full h-48 object-cover">
+                    <div class="play-icon">
+                        <i class="fas fa-play"></i>
+                    </div>
+                    <div class="p-3 bg-gray-700">
+                        <h3 class="text-sm font-semibold mb-1">Travel Vlog</h3>
+                        <p class="text-xs text-gray-300">YouTube Shorts | 60sec</p>
+                    </div>
+                </div>
+                
+                <!-- Video 4 -->
+                <div class="video-thumbnail rounded-lg overflow-hidden shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fad0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" 
+                         alt="Reels Preview" 
+                         class="w-full h-48 object-cover">
+                    <div class="play-icon">
+                        <i class="fas fa-play"></i>
+                    </div>
+                    <div class="p-3 bg-gray-700">
+                        <h3 class="text-sm font-semibold mb-1">Recipe Tutorial</h3>
+                        <p class="text-xs text-gray-300">Instagram | 30sec</p>
+                    </div>
+                </div>
+
+                <!-- Second row of 4 videos -->
+                <!-- Video 5 -->
+                <div class="video-thumbnail rounded-lg overflow-hidden shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fad0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" 
+                         alt="TikTok Preview" 
+                         class="w-full h-48 object-cover">
+                    <div class="play-icon">
+                        <i class="fas fa-play"></i>
+                    </div>
+                    <div class="p-3 bg-gray-700">
+                        <h3 class="text-sm font-semibold mb-1">Workout Demo</h3>
+                        <p class="text-xs text-gray-300">TikTok | 45sec</p>
+                    </div>
+                </div>
+                
+                <!-- Video 6 -->
+                <div class="video-thumbnail rounded-lg overflow-hidden shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1614680376573-df3480f0c6ff?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" 
+                         alt="Reels Preview" 
+                         class="w-full h-48 object-cover">
+                    <div class="play-icon">
+                        <i class="fas fa-play"></i>
+                    </div>
+                    <div class="p-3 bg-gray-700">
+                        <h3 class="text-sm font-semibold mb-1">Makeup Tutorial</h3>
+                        <p class="text-xs text-gray-300">Instagram | 60sec</p>
+                    </div>
+                </div>
+                
+                <!-- Video 7 -->
+                <div class="video-thumbnail rounded-lg overflow-hidden shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1633356122544-f13432448a00?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                         alt="Shorts Preview" 
+                         class="w-full h-48 object-cover">
+                    <div class="play-icon">
+                        <i class="fas fa-play"></i>
+                    </div>
+                    <div class="p-3 bg-gray-700">
+                        <h3 class="text-sm font-semibold mb-1">Tech Review</h3>
+                        <p class="text-xs text-gray-300">YouTube Shorts | 45sec</p>
+                    </div>
+                </div>
+                
+                <!-- Video 8 -->
+                <div class="video-thumbnail rounded-lg overflow-hidden shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fad0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" 
+                         alt="Reels Preview" 
+                         class="w-full h-48 object-cover">
+                    <div class="play-icon">
+                        <i class="fas fa-play"></i>
+                    </div>
+                    <div class="p-3 bg-gray-700">
+                        <h3 class="text-sm font-semibold mb-1">Quick Recipe</h3>
+                        <p class="text-xs text-gray-300">Instagram | 30sec</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="inline-block border border-gray-300 text-gray-300 hover:bg-gray-600 hover:text-white px-6 py-2 rounded-full transition">
+                    View All Vertical Videos
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clients Section -->
+    <section id="clients" class="py-16 px-6 bg-gray-800">
+        <div class="container mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Trusted By <span class="text-blue-400">Leading Brands</span></h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    I've had the privilege to work with these amazing companies and creators.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-8 items-center">
+                <div class="flex flex-col items-center">
+                    <img src="https://via.placeholder.com/150x150?text=NovaTech" alt="NovaTech" class="client-logo w-24 h-24 rounded-full mb-2">
+                    <p class="font-medium">NovaTech</p>
+                </div>
+                <div class="flex flex-col items-center">
+                    <img src="https://via.placeholder.com/150x150?text=BlueWave" alt="BlueWave" class="client-logo w-24 h-24 rounded-full mb-2">
+                    <p class="font-medium">BlueWave</p>
+                </div>
+                <div class="flex flex-col items-center">
+                    <img src="https://via.placeholder.com/150x150?text=Horizon" alt="Horizon" class="client-logo w-24 h-24 rounded-full mb-2">
+                    <p class="font-medium">Horizon</p>
+                </div>
+                <div class="flex flex-col items-center">
+                    <img src="https://via.placeholder.com/150x150?text=Summit" alt="Summit" class="client-logo w-24 h-24 rounded-full mb-2">
+                    <p class="font-medium">Summit</p>
+                </div>
+                <div class="flex flex-col items-center">
+                    <img src="https://via.placeholder.com/150x150?text=Elevate" alt="Elevate" class="client-logo w-24 h-24 rounded-full mb-2">
+                    <p class="font-medium">Elevate</p>
+                </div>
+                <div class="flex flex-col items-center">
+                    <img src="https://via.placeholder.com/150x150?text=Pinnacle" alt="Pinnacle" class="client-logo w-24 h-24 rounded-full mb-2">
+                    <p class="font-medium">Pinnacle</p>
+                </div>
+                <div class="flex flex-col items-center">
+                    <img src="https://via.placeholder.com/150x150?text=Ascend" alt="Ascend" class="client-logo w-24 h-24 rounded-full mb-2">
+                    <p class="font-medium">Ascend</p>
+                </div>
+                <div class="flex flex-col items-center">
+                    <img src="https://via.placeholder.com/150x150?text=Venture" alt="Venture" class="client-logo w-24 h-24 rounded-full mb-2">
+                    <p class="font-medium">Venture</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 px-6 bg-[#1f2937]">
+        <div class="container mx-auto">
+            <div class="flex justify-center mb-16">
+                <div class="bg-gray-800 p-8 rounded-lg w-full max-w-2xl text-center">
+                    <h3 class="text-2xl font-semibold mb-6">Follow Me</h3>
+                    <div class="flex justify-center space-x-6">
+                        <a href="#" class="text-gray-400 hover:text-blue-400 transition" title="Instagram">
+                            <i class="fab fa-instagram text-2xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-blue-400 transition" title="YouTube">
+                            <i class="fab fa-youtube text-2xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-blue-400 transition" title="LinkedIn">
+                            <i class="fab fa-linkedin-in text-2xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-blue-400 transition" title="Vimeo">
+                            <i class="fab fa-vimeo-v text-2xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Let's <span class="text-blue-400">Work Together</span></h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Ready to elevate your video content? Get in touch to discuss your project.
+                </p>
+            </div>
+            
+            <div class="flex flex-col lg:flex-row gap-12 max-w-6xl mx-auto">
+                <div class="lg:w-1/2">
+                    <form class="space-y-6">
+                        <div>
+                            <label for="name" class="block mb-2 font-medium">Your Name</label>
+                            <input type="text" id="name" class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-500 text-gray-200">
+                        </div>
+                        <div>
+                            <label for="email" class="block mb-2 font-medium">Email Address</label>
+                            <input type="email" id="email" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label for="project" class="block mb-2 font-medium">Project Type</label>
+                            <select id="project" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="">Select project type</option>
+                                <option value="commercial">Commercial/Ad</option>
+                                <option value="documentary">Documentary</option>
+                                <option value="corporate">Corporate Video</option>
+                                <option value="social">Social Media Content</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="message" class="block mb-2 font-medium">Project Details</label>
+                            <textarea id="message" rows="5" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-gray-700 hover:bg-gray-600 text-gray-200 font-semibold py-3 px-6 rounded-lg transition">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#1f2937] py-8 px-6">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="text-2xl font-bold text-gray-300 mb-6 md:mb-0">
+                    <span class="text-white">Motion</span>Craft
+                </div>
+                <div class="flex space-x-6 mb-6 md:mb-0">
+                    <a href="#home" class="hover:text-gray-300 transition">Home</a>
+                    <a href="#long-videos" class="hover:text-gray-300 transition">Work</a>
+                    <a href="#clients" class="hover:text-gray-300 transition">Clients</a>
+                    <a href="#contact" class="hover:text-gray-300 transition">Contact</a>
+                </div>
+                <div class="text-gray-400 text-sm">
+                    &copy; 2023 MotionCraft. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Video Modal -->
+    <div id="video-modal" class="fixed inset-0 bg-black bg-opacity-90 z-50 hidden flex items-center justify-center p-4">
+        <div class="relative w-full max-w-4xl">
+            <button id="close-modal" class="absolute -top-12 right-0 text-white text-3xl hover:text-gray-300 transition">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="aspect-w-16 aspect-h-9">
+                <iframe id="modal-video" class="w-full h-96 md:h-[32rem]" src="" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Video modal functionality
+        const videoThumbnails = document.querySelectorAll('.video-thumbnail');
+        const videoModal = document.getElementById('video-modal');
+        const closeModal = document.getElementById('close-modal');
+        const modalVideo = document.getElementById('modal-video');
+        
+        videoThumbnails.forEach(thumbnail => {
+            thumbnail.addEventListener('click', () => {
+                const videoUrl = thumbnail.getAttribute('data-video');
+                modalVideo.src = videoUrl;
+                videoModal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        
+        closeModal.addEventListener('click', () => {
+            videoModal.classList.add('hidden');
+            modalVideo.src = "";
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Close modal when clicking outside
+        videoModal.addEventListener('click', (e) => {
+            if (e.target === videoModal) {
+                videoModal.classList.add('hidden');
+                modalVideo.src = "";
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+<p style="border-radius: 8px; text-align: center; font-size: 12px; color: #fff; margin-top: 16px;position: fixed; left: 8px; bottom: 8px; z-index: 10; background: rgba(0, 0, 0, 0.8); padding: 4px 8px;">Made with <img src="https://enzostvs-deepsite.hf.space/logo.svg" alt="DeepSite Logo" style="width: 16px; height: 16px; vertical-align: middle;display:inline-block;margin-right:3px;filter:brightness(0) invert(1);"><a href="https://enzostvs-deepsite.hf.space" style="color: #fff;text-decoration: underline;" target="_blank" >DeepSite</a> - 🧬 <a href="https://enzostvs-deepsite.hf.space?remix=TiagoRGs/portfolio" style="color: #fff;text-decoration: underline;" target="_blank" >Remix</a></p></body>
+</html>
